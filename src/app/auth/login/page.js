@@ -153,7 +153,7 @@ export default function LoginPage() {
           <div className="text-gray-400 font-medium">
             No profile configurations registered?{" "}
             <Link
-              href="/auth/register"
+              href="/auth/signup"
               className="text-slate-800 hover:text-slate-900 hover:underline transition font-bold"
             >
               Register Entry Node

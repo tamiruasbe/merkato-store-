@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 
 export default function AdminBICommandCenter() {
-  // Timeframe scope control toggle state mapping
   const [timeframe, setTimeframe] = useState("24h");
 
   const BI_TELEMETRY = {
@@ -43,7 +42,6 @@ export default function AdminBICommandCenter() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 text-slate-800 space-y-8 animate-fade-in">
-      {/* Configuration View Header Strip Component */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 gap-4">
         <div>
           <h1 className="text-2xl font-black tracking-tight text-slate-900 font-mono uppercase">
@@ -55,7 +53,6 @@ export default function AdminBICommandCenter() {
           </p>
         </div>
 
-        {/* Global Dashboard Time Filter Adjusters */}
         <select
           value={timeframe}
           onChange={(e) => setTimeframe(e.target.value)}
@@ -67,9 +64,7 @@ export default function AdminBICommandCenter() {
         </select>
       </div>
 
-      {/* Primary KPI Macro Metrics Dash Cards Grid Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-semibold">
-        {/* KPI Card 1: Total Revenue */}
         <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm space-y-1">
           <span className="text-gray-400 uppercase font-bold text-[9px] tracking-wider block">
             Total Gross Revenue
@@ -82,7 +77,6 @@ export default function AdminBICommandCenter() {
           </span>
         </div>
 
-        {/* KPI Card 2: Daily Sales Volume */}
         <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm space-y-1">
           <span className="text-gray-400 uppercase font-bold text-[9px] tracking-wider block">
             Daily Sales Volume
@@ -95,7 +89,6 @@ export default function AdminBICommandCenter() {
           </span>
         </div>
 
-        {/* KPI Card 3: Concurrent Active Socket Telemetry */}
         <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm space-y-1">
           <span className="text-gray-400 uppercase font-bold text-[9px] tracking-wider block">
             Concurrent Sockets
@@ -108,7 +101,6 @@ export default function AdminBICommandCenter() {
           </span>
         </div>
 
-        {/* KPI Card 4: Platform Conversion Efficiency Rate */}
         <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm space-y-1">
           <span className="text-gray-400 uppercase font-bold text-[9px] tracking-wider block">
             Conversion Efficiency
@@ -122,7 +114,6 @@ export default function AdminBICommandCenter() {
         </div>
       </div>
 
-      {/* Secondary Desktop Quick Controls Sub-Navbar Router Row Link Anchors */}
       <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm flex flex-wrap gap-3 items-center justify-between">
         <span className="text-xs font-extrabold font-mono uppercase text-gray-400">
           Logistical Control Sub-Desks:
@@ -143,7 +134,6 @@ export default function AdminBICommandCenter() {
         </div>
       </div>
 
-      {/* Real-Time Live Customer Activity Stream Logs Panel */}
       <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm space-y-4">
         <div className="border-b border-gray-50 pb-2">
           <h3 className="text-sm font-black uppercase text-slate-800 font-mono">

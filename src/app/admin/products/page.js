@@ -7,7 +7,6 @@ import { useAppEngine } from "@/context/AppContext";
 export default function AdminProductsDesk() {
   const { products, setProducts, activeRegion } = useAppEngine();
 
-  // Controlled Input Form States
   const [formName, setFormName] = useState("");
   const [formSku, setFormSku] = useState("");
   const [formBrand, setFormBrand] = useState("");
@@ -15,7 +14,6 @@ export default function AdminProductsDesk() {
   const [formPrice, setFormPrice] = useState("");
   const [formStock, setFormStock] = useState("");
 
-  // Form Submission Create Routine (CRUD - Create)
   const handleCreateProduct = (e) => {
     e.preventDefault();
     if (!formName || !formSku || !formBrand || !formPrice || !formStock) {
@@ -33,16 +31,14 @@ export default function AdminProductsDesk() {
       category: formCategory,
       price: parseFloat(formPrice),
       discountPrice: null,
-      images: ["📦", "⚙️", "🚚"], // Asset placeholder mapping arrays
-      stockQuantity: stockNum, // 🛠️ MODIFIED: በሰንጠረዡ ማሳያ መዋቅር መሰረት ወደ stockQuantity ተስተካክሏል
+      images: ["📦", "⚙️", "🚚"],
+      stockQuantity: stockNum,
       status: stockNum <= 5 ? "Low Stock" : "In Stock",
     };
 
-    // Safe state update logic checking if products collection exists
     const currentProducts = products || [];
     setProducts([...currentProducts, freshItem]);
 
-    // Clear Input Parameters Registers
     setFormName("");
     setFormSku("");
     setFormBrand("");
@@ -51,7 +47,6 @@ export default function AdminProductsDesk() {
     alert("✓ Product document record created cleanly in database collection.");
   };
 
-  // Document Destruction Routine (CRUD - Delete)
   const handleDestroyProduct = (id) => {
     if (
       confirm(
@@ -66,7 +61,6 @@ export default function AdminProductsDesk() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 text-slate-800 animate-fade-in">
-      {/* Structural Header Navigation Section */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 mb-8 gap-4">
         <div>
           <h1 className="text-2xl font-black tracking-tight text-slate-900 font-mono uppercase">
@@ -85,9 +79,7 @@ export default function AdminProductsDesk() {
         </Link>
       </div>
 
-      {/* Main Splitting Management Grid Framework Area */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Side: Create Entry Data Form Container Block Component */}
         <aside className="lg:col-span-4 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm space-y-4">
           <h3 className="text-xs font-black uppercase text-slate-800 font-mono tracking-wider border-b pb-2">
             ➕ Append Catalog Record

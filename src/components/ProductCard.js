@@ -1,16 +1,66 @@
 "use client";
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useTranslationEngine } from "@/context/LanguageContext";
 
 export default function ProductCard({ product, onAddToCart, symbol }) {
   const [imgIdx, setImgIdx] = useState(0);
-  const { t } = useTranslationEngine();
+  const { locale, t } = useTranslationEngine();
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    requestAnimationFrame(() => {
+      setMounted(true);
+    });
+  }, []);
 
   const { id, name, brand, price, discountPrice, sku, images, status } =
     product;
 
-  const isOutOfStock = status?.toLowerCase() === "out of stock";
+  const isOutOfStock =
+    status?.toLowerCase() === "out of stock" ||
+    status?.toLowerCase() === "ተሽጦ ያለቀ";
+
+  const getLocalizedName = () => {
+    if (!mounted) return name;
+    if (locale === "am" && product.nameAm) return product.nameAm;
+    if (locale === "ar" && product.nameAr) return product.nameAr;
+    return name;
+  };
+
+  const getLocalizedStatus = () => {
+    const cleanStatus = status?.toLowerCase() || "";
+    if (!mounted) return status || "In Stock";
+
+    if (locale === "am") {
+      if (cleanStatus === "in stock") return "በክምችት ላይ ያለ";
+      if (cleanStatus === "low stock") return "ሊያልቅ የቀረ";
+      return "ተሽጦ ያለቀ";
+    }
+    if (locale === "ar") {
+      if (cleanStatus === "in stock") return "متوفر";
+      if (cleanStatus === "low stock") return "كمية محدودة";
+      return "نفذت الكمية";
+    }
+    return status || "In Stock";
+  };
+
+  const getButtonText = () => {
+    if (isOutOfStock) {
+      if (locale === "am") return "ተሽጦ ያለቀ";
+      if (locale === "ar") return "نفذت";
+      return "Sold Out";
+    }
+    return t?.btnCart || "Add";
+  };
+
+  const displaySymbol = mounted
+    ? locale === "am"
+      ? "Br"
+      : symbol || "$"
+    : "$";
 
   return (
     <div className="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between hover:shadow-md transition-all group">
@@ -21,7 +71,7 @@ export default function ProductCard({ product, onAddToCart, symbol }) {
             isOutOfStock ? "bg-red-500 text-white" : "bg-slate-900 text-white"
           }`}
         >
-          {status || "In Stock"}
+          {getLocalizedStatus()}
         </span>
       </div>
 
@@ -49,13 +99,13 @@ export default function ProductCard({ product, onAddToCart, symbol }) {
           href={`/products/detail/${id}`}
           className="text-xs font-bold text-slate-800 line-clamp-2 hover:text-emerald-600 transition-colors"
         >
-          {name}
+          {getLocalizedName()}
         </Link>
       </div>
 
       <div className="mt-4 pt-2 border-t border-gray-50 flex items-center justify-between gap-2">
-        <span className="text-sm font-black text-slate-900 shrink-0">
-          {symbol || "$"}
+        <span className="text-sm font-black text-slate-900 shrink-0 font-mono">
+          {displaySymbol}
           {(discountPrice || price || 0).toFixed(2)}
         </span>
 
@@ -68,7 +118,7 @@ export default function ProductCard({ product, onAddToCart, symbol }) {
               : "bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95"
           }`}
         >
-          {isOutOfStock ? "Sold Out" : t.btnCart || "Add"}
+          {getButtonText()}
         </button>
       </div>
     </div>

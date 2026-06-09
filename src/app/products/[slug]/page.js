@@ -21,7 +21,7 @@ export default function SegmentRouteFeed() {
     <div className="flex flex-col min-h-screen">
       <DynamicNavbar />
 
-      <main className="max-w-7xl mx-auto px-4 py-12 w-full sm:px-6 lg:px-8 space-y-6 flex-grow">
+      <main className="max-w-7xl mx-auto px-4 py-12 w-full sm:px-6 lg:px-8 space-y-6 grow">
         <h2 className="text-xl font-black text-slate-900 border-b pb-2 uppercase tracking-tight font-mono">
           {normalized || "Unknown"} REGISTRY COLLECTION
         </h2>

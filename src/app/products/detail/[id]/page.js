@@ -7,20 +7,23 @@ import { useAppEngine } from "@/context/AppContext";
 import { useTranslationEngine } from "@/context/LanguageContext";
 
 export default function SpecificationsDesk() {
-  const { id } = useParams();
+  const params = useParams();
+  const id = params?.id;
+
   const { products, addToCart, activeRegion } = useAppEngine();
   const { t } = useTranslationEngine();
   const [galleryIdx, setGalleryIdx] = useState(0);
 
-  const product = products.find((p) => p.id === id) || products[0];
+  const product =
+    (products || []).find((p) => String(p.id) === String(id)) || products[0];
 
   const isOutOfStock = product?.status?.toLowerCase() === "out of stock";
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-slate-50/50">
       <DynamicNavbar />
 
-      <main className="max-w-5xl mx-auto px-4 py-12 w-full sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-start flex-grow">
+      <main className="max-w-350 mx-auto px-4 py-12 w-full sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-start flex-grow">
         <div className="space-y-4">
           <div className="bg-white border border-gray-100 rounded-3xl aspect-square flex items-center justify-center text-8xl shadow-sm relative overflow-hidden">
             <span className="select-none">
@@ -42,6 +45,7 @@ export default function SpecificationsDesk() {
             {product?.images?.map((img, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setGalleryIdx(idx)}
                 className={`w-12 h-12 rounded-xl text-xl border transition-all ${
                   galleryIdx === idx
@@ -75,6 +79,7 @@ export default function SpecificationsDesk() {
           </div>
 
           <button
+            type="button"
             onClick={() => !isOutOfStock && addToCart(product)}
             disabled={isOutOfStock}
             className={`w-full text-xs font-black py-4 rounded-xl shadow transition-all active:scale-98 ${

@@ -24,7 +24,6 @@ body {
   padding: 0;
 }
 
-/* Custom Utilities */
 @layer utilities {
   .mobile-touch-optimal {
     min-height: 48px;

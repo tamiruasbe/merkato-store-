@@ -1,13 +1,15 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect } from "react";
+
+import React, { createContext, useContext, useState } from "react";
 
 const AppContext = createContext();
 
 const MASTER_CATALOG_DATABASE = [
-  // 💻 1. Electronics Category Materials
   {
     id: "p1",
     name: "AcousticMax Pro ANC Wireless Headphones",
+    nameAm: "አኮስቲክማክስ ፕሮ ሽቦ አልባ የጆሮ ማዳመጫ",
+    nameAr: "سماعات أذن لاسلكية أكوستيك ماكس برو",
     brand: "AlphaSonic Labs",
     category: "Electronics",
     price: 349.0,
@@ -19,6 +21,8 @@ const MASTER_CATALOG_DATABASE = [
   {
     id: "p2",
     name: "M2 Ultra Pro Laptop 16-inch",
+    nameAm: "ኤም2 አልትራ ፕሮ ላፕቶፕ 16-ኢንች",
+    nameAr: "كمبيوتر محمول إم 2 أولترا برو 16 بوصة",
     brand: "Compute Core",
     category: "Electronics",
     price: 4500.0,
@@ -27,11 +31,11 @@ const MASTER_CATALOG_DATABASE = [
     images: ["💻", "🖥️", "🎛️"],
     status: "Low Stock",
   },
-
-  // 🧥 2. Fashion & clothing Category Materials
   {
     id: "p3",
     name: "Classic Denim Lightweight Casual Jacket",
+    nameAm: "ክላሲክ ዴኒም ቀላል ክብደት ጃኬት",
+    nameAr: "جاكيت جينز كلاسيكي خفيف الوزن",
     brand: "VogueFit",
     category: "Fashion & clothing",
     price: 150.0,
@@ -43,6 +47,8 @@ const MASTER_CATALOG_DATABASE = [
   {
     id: "p6",
     name: "Urban Streetwear Slim-Fit Cargo Pants",
+    nameAm: "የከተማ ዘመናዊ ስሊም-ፊት ካርጎ ሱሪ",
+    nameAr: "بنطال كارغو ضيق عصري",
     brand: "VogueFit",
     category: "Fashion & clothing",
     price: 95.0,
@@ -51,11 +57,11 @@ const MASTER_CATALOG_DATABASE = [
     images: ["👖", "👟", "🎒"],
     status: "In Stock",
   },
-
-  // ☕ 3. Groceries Category Materials
   {
     id: "p4",
     name: "Organic Arabica Coffee Beans (1KG Bag)",
+    nameAm: "ኦርጋኒክ የአረቢካ ቡና ፍሬ (1 ኪሎ)",
+    nameAr: "حبوب بن عربية عضوية (حقيبة 1 كجم)",
     brand: "HararGold",
     category: "Groceries",
     price: 34.0,
@@ -67,6 +73,8 @@ const MASTER_CATALOG_DATABASE = [
   {
     id: "p7",
     name: "Premium Cold-Pressed Extra Virgin Olive Oil",
+    nameAm: "ፕሪሚየም የወይራ ዘይት (Cold-Pressed)",
+    nameAr: "زيت زيتون بكر ممتاز معصور على البارد",
     brand: "Mediterranean",
     category: "Groceries",
     price: 18.5,
@@ -75,11 +83,11 @@ const MASTER_CATALOG_DATABASE = [
     images: ["🍾", "🥗", "🍯"],
     status: "In Stock",
   },
-
-  // 🧴 4. Beauty products Category Materials
   {
     id: "p5",
     name: "Hydrating Hyaluronic Acid Facial Serum",
+    nameAm: "የፊት እርጥበት መጠበቂያ ሴረም (Serum)",
+    nameAr: "سيروم الهያለሮኒክ لترطيب الوجه",
     brand: "GlowGlow",
     category: "Beauty products",
     price: 45.0,
@@ -91,6 +99,8 @@ const MASTER_CATALOG_DATABASE = [
   {
     id: "p8",
     name: "Rejuvenating Vitamin C Brightening Cream",
+    nameAm: "ቪታሚን ሲ የፊት ማሳመሪያ ክሬም",
+    nameAr: "كريم تفتيح البشرة بفيتامين سي",
     brand: "GlowGlow",
     category: "Beauty products",
     price: 55.0,
@@ -99,11 +109,11 @@ const MASTER_CATALOG_DATABASE = [
     images: ["🧴", "✨", "☀️"],
     status: "In Stock",
   },
-
-  // 🧹 5. Household items Category Materials
   {
     id: "p9",
     name: "UltraClean Robotic Vacuum & Mop Console",
+    nameAm: "አልትራክሊን ሮቦቲክ የቤት ማጽጃ ማሽን",
+    nameAr: "مكنسة وممسحة روبوتية ألترا كلين",
     brand: "HomeBot",
     category: "Household items",
     price: 899.0,
@@ -116,6 +126,8 @@ const MASTER_CATALOG_DATABASE = [
     id: "p10",
     name: "Ergonomic Memory Foam Orthopedic Pillow",
     brand: "RestEasy",
+    nameAm: "ኤርጎኖሚክ የአንገትና ትራስ ማስታገሻ ትራስ",
+    nameAr: "وسادة طبية ميموري فوم مريحة",
     category: "Household items",
     price: 65.0,
     discountPrice: null,
@@ -123,11 +135,11 @@ const MASTER_CATALOG_DATABASE = [
     images: ["🛏️", "💤", "☁️"],
     status: "In Stock",
   },
-
-  // ⌚ 6. Accessories Category Materials
   {
     id: "p11",
     name: "Titanium Sports Smartwatch v4",
+    nameAm: "ቲታኒየም የስፖርት ስማርት ሰዓት v4",
+    nameAr: "ساعة ذكية رياضية من التيتانيوم الإصدار 4",
     brand: "ChronoTech",
     category: "Accessories",
     price: 399.0,
@@ -139,6 +151,8 @@ const MASTER_CATALOG_DATABASE = [
   {
     id: "p12",
     name: "Classic Polarized Aviator Sunglasses",
+    nameAm: "ክላሲክ ፖላራይዝድ የፀሐይ መነጽር",
+    nameAr: "نظارات شمسية طيار كلاسيكية مستقطبة",
     brand: "VogueFit",
     category: "Accessories",
     price: 110.0,
@@ -234,6 +248,17 @@ export function AppProvider({ children }) {
 
   const [orderHistory, setOrderHistory] = useState([]);
 
+  const logoutUser = () => {
+    setUser(null);
+    setOrderHistory([]);
+    syncCart([]);
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("MERKATO_CART");
+      localStorage.removeItem("MERKATO_REGION");
+    }
+    console.log("🔒 Session cleared cleanly.");
+  };
+
   const syncCart = (updatedCart) => {
     setCart(updatedCart);
     if (typeof window !== "undefined") {
@@ -306,6 +331,7 @@ export function AppProvider({ children }) {
         updateRegionSelection,
         user,
         setUser,
+        logoutUser,
         orderHistory,
         setOrderHistory,
       }}

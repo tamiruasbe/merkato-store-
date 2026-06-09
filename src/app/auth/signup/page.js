@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useTranslationEngine } from "@/context/LanguageContext";
 
 export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
@@ -13,6 +14,9 @@ export default function RegisterPage() {
   const [errorStatus, setErrorStatus] = useState("");
   const [successStatus, setSuccessStatus] = useState(false);
   const [isProvisioning, setIsProvisioning] = useState(false);
+
+  const { t } = useTranslationEngine();
+  const currentT = t || {};
 
   const handleOnboardingSubmit = async (e) => {
     e.preventDefault();
@@ -87,7 +91,7 @@ export default function RegisterPage() {
           </div>
           <Link
             href="/auth/login"
-            className="inline-block w-full bg-[#0B1528] hover:bg-slate-800 text-white text-xs font-black uppercase tracking-wider py-4 rounded-xl transition shadow-md"
+            className="inline-block w-full bg-[#0B1528] hover:bg-slate-800 text-white text-xs font-black uppercase tracking-wider py-4 rounded-xl transition shadow-md text-center"
           >
             Advance to Authorization Portal
           </Link>
@@ -100,21 +104,23 @@ export default function RegisterPage() {
     <div className="min-h-[80vh] flex items-center justify-center bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
       <div className="w-full max-w-md bg-white rounded-3xl border border-slate-100 shadow-xl p-8 sm:p-10 space-y-6 transition-all">
         <div className="text-center space-y-1">
-          <h2 className="text-2xl font-black font-mono tracking-tight text-slate-900 uppercase">
-            Register Account
+          <h2
+            suppressHydrationWarning={true}
+            className="text-2xl font-black font-mono tracking-tight text-slate-900 uppercase"
+          >
+            {currentT?.signUp || "Register Account"}
           </h2>
           <p className="text-xs text-gray-400 font-medium">
             Configure profile constants to log a regional marketplace entry.
           </p>
         </div>
-        \
+
         {errorStatus && (
           <div className="bg-red-50 border-l-4 border-red-500 text-red-700 text-xs p-3.5 rounded-xl font-semibold leading-relaxed">
             ⚠️ {errorStatus}
           </div>
         )}
         <form className="space-y-4" onSubmit={handleOnboardingSubmit}>
-          \
           <div>
             <label className="block text-[10px] font-black uppercase text-gray-400 tracking-wider mb-1">
               Full Identity Name
@@ -128,7 +134,7 @@ export default function RegisterPage() {
               required
             />
           </div>
-          \
+
           <div>
             <label className="block text-[10px] font-black uppercase text-gray-400 tracking-wider mb-1">
               Account Email Address
@@ -224,13 +230,16 @@ export default function RegisterPage() {
             </button>
           </div>
         </form>
-        <div className="text-center pt-4 border-t border-gray-100 text-[11px] font-medium text-gray-400">
+        <div
+          className="text-center pt-4 border-t border-gray-100 text-[11px] font-medium text-gray-400"
+          suppressHydrationWarning={true}
+        >
           Already registered an entry node configuration?{" "}
           <Link
             href="/auth/login"
-            className="text-slate-800 hover:underline font-bold transition"
+            className="text-slate-800 hover:underline font-bold transition ml-1"
           >
-            Log In Securely
+            {currentT?.signIn || "Log In Securely"}
           </Link>
         </div>
       </div>

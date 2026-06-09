@@ -5,10 +5,8 @@ import Link from "next/link";
 import { useAppEngine } from "@/context/AppContext";
 
 export default function AdminOrdersLogistics() {
-  // 🛠️ MODIFIED: ማዘዣዎችን እና የደረጃ ለውጦችን በቀጥታ ከግሎባል ኮንቴክስት ጋር አገናኘን
   const { orderHistory, setOrderHistory, activeRegion } = useAppEngine();
 
-  // Fallback data if global context state is empty matching MVP scenario
   const activeOrdersList =
     orderHistory && orderHistory.length > 0
       ? orderHistory

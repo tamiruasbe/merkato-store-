@@ -17,7 +17,8 @@ function HomepageContent() {
     removeFromCart,
     activeRegion,
   } = useAppEngine();
-  const { t } = useTranslationEngine();
+
+  const { t, locale } = useTranslationEngine();
   const router = useRouter();
 
   const searchParams = useSearchParams();
@@ -26,27 +27,18 @@ function HomepageContent() {
   const [activeCategory, setActiveCategory] = useState("All");
 
   const AVAILABLE_CATEGORIES = [
-    { id: "All", enLabel: "All Products", arLabel: "جميع المنتجات" },
-    { id: "Electronics", enLabel: "Electronics", arLabel: "الإلكترونيات" },
-
-    {
-      id: "Fashion & clothing",
-      enLabel: "Fashion & Clothing",
-      arLabel: "الأزياء والملابس",
-    },
-    { id: "Groceries", enLabel: "Groceries", arLabel: "البقالة" },
-    {
-      id: "Beauty products",
-      enLabel: "Beauty Products",
-      arLabel: "منتجات التجميل",
-    },
-    {
-      id: "Household items",
-      enLabel: "Household Items",
-      arLabel: "المستلزمات المنزلية",
-    },
-    { id: "Accessories", enLabel: "Accessories", arLabel: "الإكسسوارات" },
+    { id: "All", label: t?.allProducts || "ALL PRODUCTS" },
+    { id: "Electronics", label: t?.electronics || "ELECTRONICS" },
+    { id: "Fashion & clothing", label: t?.fashion || "FASHION & CLOTHING" },
+    { id: "Groceries", label: t?.groceries || "GROCERIES" },
+    { id: "Beauty products", label: t?.beauty || "BEAUTY PRODUCTS" },
+    { id: "Household items", label: t?.household || "HOUSEHOLD ITEMS" },
+    { id: "Accessories", label: t?.accessories || "ACCESSORIES" },
   ];
+
+  const currentCategoryLabel =
+    AVAILABLE_CATEGORIES.find((cat) => cat.id === activeCategory)?.label ||
+    activeCategory;
 
   const normalizeToken = (str) => {
     if (!str) return "";
@@ -56,7 +48,6 @@ function HomepageContent() {
       .replace(/[^a-z0-9]/g, "");
   };
 
-  // 🔍 Multi-Tier Filtering Logic Loop
   const processedFilteredProducts = (products || []).filter((p) => {
     const matchesSearch =
       p?.name?.toLowerCase().includes(searchFilter.toLowerCase()) ||
@@ -77,19 +68,15 @@ function HomepageContent() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
-      {/* Platform Navigation Header Strip */}
       <DynamicNavbar />
 
-      {/* Main Structural Viewport Grid Frame */}
       <main className="max-w-[1400px] mx-auto px-4 py-8 w-full sm:px-6 lg:px-8 grow space-y-8">
-        {/* 🔥 PROMOTION BANNER */}
         <section className="bg-gradient-to-r from-[#0D1E3A] via-[#112952] to-[#0A172E] rounded-3xl p-12 text-center text-white shadow-xl border border-slate-800 animate-fade-in">
           <h1 className="text-3xl font-black sm:text-4xl md:text-5xl tracking-tight leading-tight font-mono uppercase">
-            {t.subtitle || "Pan-African & Middle East Marketplace"}
+            {t?.subtitle || "Pan-African & Middle East Marketplace"}
           </h1>
         </section>
 
-        {/* 📋 INTERACTIVE CATEGORY BROWSING BAR */}
         <div className="bg-white border border-gray-100 rounded-2xl p-2.5 shadow-sm overflow-x-auto custom-scrollbar flex items-center gap-1.5 scroll-smooth">
           {AVAILABLE_CATEGORIES.map((cat) => {
             const isCurrentlySelected =
@@ -99,7 +86,6 @@ function HomepageContent() {
                 key={cat.id}
                 type="button"
                 onClick={() => {
-                  // Explicit State Mutation
                   setActiveCategory(cat.id);
                   if (searchFilter) router.push("/");
                 }}
@@ -109,26 +95,44 @@ function HomepageContent() {
                     : "bg-white text-gray-500 border-gray-100 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
-                {t.lang === "ar" ? cat.arLabel : cat.enLabel}
+                {cat.label}
               </button>
             );
           })}
         </div>
 
-        {/* DUAL-COLUMN LAYOUT MATRIX WORKSPACE */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* ✅ LEFT REGION (75% Width) - Explicit state key forced injection to break caching loops */}
           <div
             key={activeCategory}
             className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 animate-fade-in"
           >
             {processedFilteredProducts.length === 0 ? (
-              <div className="col-span-full py-20 text-center text-sm font-semibold text-gray-400 bg-white border border-dashed border-gray-200 rounded-2xl p-4 shadow-inner">
-                ⚠️ በምድብ &quot;
-                <span className="text-orange-600 font-bold uppercase">
-                  {activeCategory}
-                </span>
-                &quot; ስር የተመዘገበ ምንም አይነት እቃ አልተገኘም።
+              <div
+                suppressHydrationWarning={true}
+                className="col-span-full py-20 text-center text-sm font-semibold text-gray-400 bg-white border border-dashed border-gray-200 rounded-2xl p-6 shadow-inner flex flex-col items-center justify-center space-y-2"
+              >
+                <span className="text-3xl">🔍</span>
+                <p className="text-slate-500 font-bold">
+                  {locale === "am" ? (
+                    <>
+                      በምድብ &quot;
+                      <span className="text-orange-600 font-black uppercase font-mono">
+                        {currentCategoryLabel}
+                      </span>
+                      &quot; ስር የተመዘገበ ምንም አይነት እቃ አልተገኘም።
+                    </>
+                  ) : (
+                    <>
+                      {t?.noProductsFound ||
+                        "No items were found under category"}{" "}
+                      &quot;
+                      <span className="text-orange-600 font-black uppercase font-mono">
+                        {currentCategoryLabel}
+                      </span>
+                      &quot;.
+                    </>
+                  )}
+                </p>
               </div>
             ) : (
               processedFilteredProducts.map((p) => (
@@ -142,16 +146,17 @@ function HomepageContent() {
             )}
           </div>
 
-          {/* RIGHT REGION (25% Width): PERSISTENT INLINE BASKET SUMMARY SIDEBAR */}
           <aside className="lg:col-span-3 bg-white p-5 border border-gray-100 rounded-2xl shadow-sm space-y-4 lg:sticky lg:top-28">
             <h3 className="text-xs font-black uppercase text-slate-800 border-b pb-2 tracking-wider font-mono">
-              🛒 {t.basketTitle || "Basket Summary"}
+              🛒 {t?.basketTitle || "Basket Summary"}
             </h3>
 
             {cart.length === 0 ? (
               <div className="text-center py-10 text-gray-400 space-y-1">
                 <span className="text-2xl block">📥</span>
-                <p className="text-xs font-semibold">Basket is empty.</p>
+                <p className="text-xs font-semibold">
+                  {t?.basketEmpty || "Basket is empty."}
+                </p>
               </div>
             ) : (
               <div className="space-y-4">
@@ -217,7 +222,7 @@ function HomepageContent() {
                 </div>
 
                 <div className="pt-3 border-t border-gray-100 bg-slate-50/80 p-3 rounded-xl flex items-baseline justify-between text-xs font-black text-slate-900">
-                  <span>{t.totalEst || "Estimated Total"}:</span>
+                  <span>{t?.totalEst || "Estimated Total"}:</span>
                   <span className="text-emerald-600 font-mono text-sm font-black">
                     {activeRegion?.symbol || "د.إ"}
                     {totalCost.toFixed(2)}
@@ -228,7 +233,7 @@ function HomepageContent() {
                   href="/checkout"
                   className="w-full text-center block bg-orange-600 hover:bg-orange-700 text-white text-xs font-black py-3.5 rounded-xl uppercase tracking-wider font-mono shadow transition-all active:scale-[0.99]"
                 >
-                  {t.checkoutBtn || "Proceed to Checkout"}
+                  {t?.checkoutBtn || "Proceed to Checkout"}
                 </Link>
               </div>
             )}

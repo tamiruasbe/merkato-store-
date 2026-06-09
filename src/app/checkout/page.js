@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useAppEngine, TARGET_REGIONS } from "@/context/AppContext";
+import { useAppEngine } from "@/context/AppContext";
 import { useTranslationEngine } from "@/context/LanguageContext";
 
 const PROMO_CODES_REGISTRY = {
@@ -211,7 +211,7 @@ export default function CheckoutPage() {
                         >
                           -
                         </button>
-                        <span className="font-bold font-mono text-slate-800 min-w-[16px] text-center">
+                        <span className="font-bold font-mono text-slate-800 min-w-4 text-center">
                           {item.quantity}
                         </span>
                         <button
@@ -225,7 +225,7 @@ export default function CheckoutPage() {
                         </button>
                       </div>
 
-                      <span className="font-bold font-mono text-slate-950 min-w-[60px] text-right">
+                      <span className="font-bold font-mono text-slate-950 min-w-15 text-right">
                         {activeRegion?.symbol || "$"}
                         {(
                           (item.activePrice || item.price) * item.quantity
@@ -245,7 +245,6 @@ export default function CheckoutPage() {
             )}
           </section>
 
-          {/* የማከፋፈያ አድራሻ ፎርም (Shipping Form Component) */}
           <form
             id="checkout-core-form"
             onSubmit={handleCheckoutSubmission}
@@ -301,7 +300,6 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* የክፍያ አማራጮች (Payment Gateway Selection) */}
             <div className="pt-4 border-t border-gray-50 space-y-2">
               <label className="text-xs font-black uppercase text-gray-400 tracking-wider block font-mono">
                 Payment Gateway Core
@@ -326,9 +324,7 @@ export default function CheckoutPage() {
           </form>
         </div>
 
-        {/* ቀኝ ክፍል፡ የኩፖን እና የፋይናንስ ማጠቃለያ ሰንጠረዥ */}
         <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-          {/* የኩፖን ሳጥን */}
           <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm space-y-3">
             <h3 className="text-xs font-black uppercase text-slate-800 tracking-wider font-mono">
               Voucher Campaign Validator
@@ -357,7 +353,6 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          {/* የፋይናንስ ማጠቃለያ ሰንጠረዥ (Financial Ledger) */}
           <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm space-y-4">
             <h3 className="text-xs font-black uppercase text-slate-800 tracking-wider font-mono">
               Financial Clearance Ledger
@@ -406,7 +401,6 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* Form HTML Trigger Connection */}
             <button
               type="submit"
               form="checkout-core-form"
