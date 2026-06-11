@@ -18,6 +18,11 @@ function HomepageContent() {
     activeRegion,
   } = useAppEngine();
 
+  const featuredProducts = (products || []).filter((p) => p.isFeatured);
+  const discountedProducts = (products || []).filter(
+    (p) => typeof p.discountPrice === "number" && p.discountPrice < p.price,
+  );
+
   const { t, locale } = useTranslationEngine();
   const router = useRouter();
 
@@ -51,7 +56,6 @@ function HomepageContent() {
   const processedFilteredProducts = (products || []).filter((p) => {
     const matchesSearch =
       p?.name?.toLowerCase().includes(searchFilter.toLowerCase()) ||
-      false ||
       p?.brand?.toLowerCase().includes(searchFilter.toLowerCase()) ||
       false;
 
@@ -102,6 +106,7 @@ function HomepageContent() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Main Products Grid */}
           <div
             key={activeCategory}
             className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 animate-fade-in"
@@ -141,11 +146,13 @@ function HomepageContent() {
                   product={p}
                   onAddToCart={addToCart}
                   symbol={activeRegion?.symbol || "د.إ"}
+                  showDiscount={false}
                 />
               ))
             )}
           </div>
 
+          {/* Basket Sidebar */}
           <aside className="lg:col-span-3 bg-white p-5 border border-gray-100 rounded-2xl shadow-sm space-y-4 lg:sticky lg:top-28">
             <h3 className="text-xs font-black uppercase text-slate-800 border-b pb-2 tracking-wider font-mono">
               🛒 {t?.basketTitle || "Basket Summary"}
@@ -181,16 +188,12 @@ function HomepageContent() {
                           ).toFixed(2)}
                         </p>
                       </div>
-
                       <div className="flex items-center gap-1.5 flex-shrink-0">
                         <button
                           type="button"
                           onClick={() => {
-                            if (item.quantity <= 1) {
-                              removeFromCart(item.id);
-                            } else {
-                              updateCartQty(item.id, item.quantity - 1);
-                            }
+                            if (item.quantity <= 1) removeFromCart(item.id);
+                            else updateCartQty(item.id, item.quantity - 1);
                           }}
                           className="bg-gray-100 px-2 py-0.5 rounded-md font-bold text-gray-500 hover:bg-gray-200 transition-colors"
                         >
@@ -220,7 +223,6 @@ function HomepageContent() {
                     </div>
                   ))}
                 </div>
-
                 <div className="pt-3 border-t border-gray-100 bg-slate-50/80 p-3 rounded-xl flex items-baseline justify-between text-xs font-black text-slate-900">
                   <span>{t?.totalEst || "Estimated Total"}:</span>
                   <span className="text-emerald-600 font-mono text-sm font-black">
@@ -228,7 +230,6 @@ function HomepageContent() {
                     {totalCost.toFixed(2)}
                   </span>
                 </div>
-
                 <Link
                   href="/checkout"
                   className="w-full text-center block bg-orange-600 hover:bg-orange-700 text-white text-xs font-black py-3.5 rounded-xl uppercase tracking-wider font-mono shadow transition-all active:scale-[0.99]"
@@ -239,8 +240,51 @@ function HomepageContent() {
             )}
           </aside>
         </div>
-      </main>
 
+        {/* Featured Products */}
+        {featuredProducts.length > 0 && (
+          <section className="mb-10">
+            <h2 className="text-sm font-black uppercase tracking-widest text-slate-800 mb-4 font-mono border-l-4 border-emerald-500 pl-3">
+              Featured Products
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {featuredProducts.map((p) => (
+                <ProductCard
+                  key={p.id}
+                  product={p}
+                  onAddToCart={addToCart}
+                  symbol={activeRegion?.symbol}
+                  showDiscount={false}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Special Offers */}
+        {discountedProducts.length > 0 && (
+          <section className="mb-10">
+            <h2 className="text-sm font-black uppercase tracking-widest text-red-600 mb-4 font-mono border-l-4 border-red-500 pl-3">
+              Special Offers
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {discountedProducts.map((p) => (
+                <div key={p.id} className="relative">
+                  <div className="absolute top-2 left-2 z-10 bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase">
+                    Sale
+                  </div>
+                  <ProductCard
+                    product={p}
+                    onAddToCart={addToCart}
+                    symbol={activeRegion?.symbol}
+                    showDiscount={true}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
       <DynamicFooter />
     </div>
   );

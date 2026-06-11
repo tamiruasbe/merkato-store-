@@ -4,7 +4,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useTranslationEngine } from "@/context/LanguageContext";
 
-export default function ProductCard({ product, onAddToCart, symbol }) {
+export default function ProductCard({
+  product,
+  onAddToCart,
+  symbol,
+  showDiscount = false,
+}) {
   const [imgIdx, setImgIdx] = useState(0);
   const { locale, t } = useTranslationEngine();
 
@@ -18,6 +23,10 @@ export default function ProductCard({ product, onAddToCart, symbol }) {
 
   const { id, name, brand, price, discountPrice, sku, images, status } =
     product;
+
+  // The logic now checks showDiscount prop AND validity
+  const isDiscountValid =
+    showDiscount && typeof discountPrice === "number" && discountPrice < price;
 
   const isOutOfStock =
     status?.toLowerCase() === "out of stock" ||
@@ -104,10 +113,19 @@ export default function ProductCard({ product, onAddToCart, symbol }) {
       </div>
 
       <div className="mt-4 pt-2 border-t border-gray-50 flex items-center justify-between gap-2">
-        <span className="text-sm font-black text-slate-900 shrink-0 font-mono">
-          {displaySymbol}
-          {(discountPrice || price || 0).toFixed(2)}
-        </span>
+        <div className="flex flex-col">
+          <span className="text-sm font-black text-slate-900 shrink-0 font-mono">
+            {displaySymbol}
+            {isDiscountValid ? discountPrice.toFixed(2) : price.toFixed(2)}
+          </span>
+
+          {isDiscountValid && (
+            <span className="text-[10px] text-gray-400 line-through font-mono">
+              {displaySymbol}
+              {price.toFixed(2)}
+            </span>
+          )}
+        </div>
 
         <button
           onClick={() => !isOutOfStock && onAddToCart(product)}

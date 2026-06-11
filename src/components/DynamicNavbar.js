@@ -42,6 +42,7 @@ export default function DynamicNavbar() {
   }, []);
 
   const currentT = t || {};
+  // const currentT = mounted ? t || {} : {};
 
   const safeCart = cart || [];
   const totalBasketUnits = safeCart.reduce(
@@ -392,7 +393,7 @@ export default function DynamicNavbar() {
                   <span>|</span>
 
                   <Link
-                    href="/auth/register"
+                    href="/auth/signup"
                     className="text-slate-700 hover:text-orange-600 transition"
                   >
                     {currentT?.signUp || "SIGN UP"}
@@ -514,7 +515,7 @@ export default function DynamicNavbar() {
                 </Link>
 
                 <Link
-                  href="/auth/register"
+                  href="/auth/signup"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block text-center bg-orange-600 text-white py-2.5 rounded-xl shadow"
                 >
