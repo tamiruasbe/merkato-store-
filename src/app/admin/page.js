@@ -131,6 +131,24 @@ export default function AdminBICommandCenter() {
           >
             🚚 Logistics Package Router
           </Link>
+          <Link
+            href="/admin/users"
+            className="bg-[#0B1528] hover:bg-slate-800 text-white px-4 py-2 rounded-xl shadow-sm transition"
+          >
+            🚚 users Package Router
+          </Link>
+          <Link
+            href="/admin/promos"
+            className="bg-[#0B1528] hover:bg-slate-800 text-white px-4 py-2 rounded-xl shadow-sm transition"
+          >
+            🚚 promotions Package Router
+          </Link>
+          <Link
+            href="/admin/reports"
+            className="bg-[#0B1528] hover:bg-slate-800 text-white px-4 py-2 rounded-xl shadow-sm transition"
+          >
+            🚚 reports Package Router
+          </Link>
         </div>
       </div>
 
